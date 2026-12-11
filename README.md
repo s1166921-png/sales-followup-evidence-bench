@@ -33,6 +33,10 @@ The 30 reference states are 8 verified, 15 not verified, 6 needs review, and 1 c
 
 中文：销售侧可先让 AI 推荐相关证据，再由人工确认是否属于有效跟进。发送、送达、登记、客户回应是不同事件，不能合成一个“已联系”。
 
+## Follow-up experiment
+
+[Cutoffs and overlapping opportunities](STUDY.md): reproducible as-of checks, exhaustive fixture ordering, and a synthetic late-receipt grid.
+
 ## Research references
 
 - [Chatwoot webhooks](https://www.chatwoot.com/hc/user-guide/articles/1677693021-how-to-use-webhooks): message creation may represent a note rather than a customer message.
