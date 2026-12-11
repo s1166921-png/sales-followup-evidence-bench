@@ -4,6 +4,8 @@
 
 A dependency-free offline regression suite for a sales workflow or an AI assistant that proposes CRM updates. All 30 cases are fictional. No credentials, contacts, message text, provider SDKs, outbound automation, or company code are included.
 
+[Browse all 30 cases on Hugging Face](https://huggingface.co/datasets/yzc666/sales-followup-evidence-bench).
+
 ## Reproduce
 
 Python 3.10 or later:
