@@ -1,0 +1,2222 @@
+[
+ {
+  "id": "verified-human-follow-up",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ },
+ {
+  "id": "delivery-then-receive-message",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ },
+ {
+  "id": "stale-sent-arrives-late",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "s",
+     "kind": "receipt",
+     "value": "sent",
+     "at": 11,
+     "recorded": 31,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ },
+ {
+  "id": "same-event-replayed",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 32,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ },
+ {
+  "id": "independent-payload-duplicate",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d2",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 31,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ },
+ {
+  "id": "inbound-only",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "inbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "private-note",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "private_note",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "bot-welcome",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "bot_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "failed-only",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "failed",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "queued-only",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "sent",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "read-only-no-exact-delivery",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "read",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "accepted-by-server-only",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "server_accepted",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "delivered-not-human-reviewed",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "human-rejected",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "not_substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "other-account-identical-ids",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-b",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "other-recipient-identical-ids",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-b"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "receipt-before-send-in-event-time",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 9,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "needs_review",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "conflicting-terminal-receipts",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "failed",
+     "kind": "receipt",
+     "value": "failed",
+     "at": 21,
+     "recorded": 28,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "needs_review",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "conflicting-same-event-id",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "failed",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "needs_review",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "as-of-before-late-receipt",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 24,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "later-cutoff-admits-evidence",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 29,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ },
+ {
+  "id": "no-channel-coverage",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": false,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "coverage_unavailable",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "review-rejected-later",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h2",
+     "kind": "review",
+     "value": "not_substantive",
+     "at": 29,
+     "recorded": 29,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "same-time-contradictory-review",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h2",
+     "kind": "review",
+     "value": "not_substantive",
+     "at": 21,
+     "recorded": 30,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "needs_review",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "before-lead-open",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": -1,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "before-lead-open-inbound",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "inbound",
+     "at": -1,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "not_verified",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "two-messages-first-by-delivery",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "m2",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 12,
+     "recorded": 17,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m2"
+    },
+    {
+     "event_id": "d2",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 18,
+     "recorded": 28,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m2"
+    },
+    {
+     "event_id": "h2",
+     "kind": "review",
+     "value": "substantive",
+     "at": 19,
+     "recorded": 21,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m2"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m2",
+   "sent_at": 12,
+   "delivered_at": 18,
+   "evidence_ready_at": 28
+  }
+ },
+ {
+  "id": "timestamp-in-future-of-receipt",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 28,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "needs_review",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "review-before-message",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 9,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "needs_review",
+   "message": null,
+   "sent_at": null,
+   "delivered_at": null,
+   "evidence_ready_at": null
+  }
+ },
+ {
+  "id": "duplicate-outside-scope-not-conflict",
+  "input": {
+   "scope": [
+    "demo",
+    "account-a",
+    "inbox-a",
+    "conversation-a",
+    "recipient-a"
+   ],
+   "opened": 0,
+   "cutoff": 35,
+   "covered": true,
+   "events": [
+    {
+     "event_id": "m",
+     "kind": "message",
+     "value": "human_outbound",
+     "at": 10,
+     "recorded": 10,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "delivered",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "h",
+     "kind": "review",
+     "value": "substantive",
+     "at": 21,
+     "recorded": 22,
+     "scope": [
+      "demo",
+      "account-a",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    },
+    {
+     "event_id": "d",
+     "kind": "receipt",
+     "value": "failed",
+     "at": 20,
+     "recorded": 27,
+     "scope": [
+      "demo",
+      "account-b",
+      "inbox-a",
+      "conversation-a",
+      "recipient-a"
+     ],
+     "message": "m1"
+    }
+   ]
+  },
+  "expected": {
+   "state": "verified",
+   "message": "m1",
+   "sent_at": 10,
+   "delivered_at": 20,
+   "evidence_ready_at": 27
+  }
+ }
+]
