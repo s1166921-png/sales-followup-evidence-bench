@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>同一条跟进，两份报表 | Sales Follow-up Evidence Bench</title>
+<style>
+body{margin:0;background:#f5f7fb;color:#19243a;font:1rem/1.55 system-ui,sans-serif} main{max-width:41rem;margin:auto;padding:1.4rem} h1{line-height:1.18;margin:.4rem 0} .tag,small{color:#44546c}.panel{background:white;border:1px solid #d6dfeb;border-radius:1rem;padding:1.1rem;margin:1rem 0} label{display:block;font-weight:700} input{width:100%;margin:1rem 0;accent-color:#214aa6} button{font:inherit;min-height:44px;margin:.15rem .3rem .15rem 0;border:1px solid #214aa6;border-radius:.55rem;padding:.45rem .7rem;background:#eff4ff;color:#173875;cursor:pointer} button[aria-pressed=true]{background:#214aa6;color:white} :focus-visible{outline:3px solid #a04908;outline-offset:3px} li{margin:.35rem 0} .evidence{color:#44546c} .verdict{font-weight:750} a{color:#173e91}
+</style>
+<main>
+<p class="tag">虚构案例 · CRM 跟进证据</p>
+<h1>同一条跟进，两份报表</h1>
+<p>消息第 20 小时就送达了，为什么第 24 小时的报表不能算「已验证」？拖动时间试试。</p>
+<section class="panel" aria-label="调整报表时间">
+<label for="cutoff">报表截点：第 <span id="time">24</span> 小时</label>
+<input type="range" id="cutoff" min="0" max="35" step="1" value="24">
+<div><button type="button" id="earlier" aria-pressed="true">第 24 小时</button><button type="button" id="later" aria-pressed="false">第 29 小时</button></div>
+<p>只看有没有发送：<strong id="sent">已发送</strong></p>
+<p role="status" id="verdict" class="verdict" data-state="not_verified">证据规则：尚未验证</p>
+<ul>
+<li>第 10 小时发送 <span class="evidence" id="m"></span></li>
+<li>第 20 小时送达，第 27 小时才登记 <span class="evidence" id="d"></span></li>
+<li>第 21 小时完成实质人工审核，第 22 小时登记 <span class="evidence" id="h"></span></li>
+</ul>
+</section>
+<p><small>只演示这一组固定事件。没有验证客户回复或成交，也不会读写 CRM。页面本身离线运行，不上传数据。</small></p>
+<p><a href="https://huggingface.co/datasets/yzc666/sales-followup-evidence-bench#compare-two-rows">查看虚构数据集</a> · <a href="https://github.com/s1166921-png/sales-followup-evidence-bench/blob/b46531a392ac83a703a1861a5696773fec66d95d/cases.json">查看固定版本样例</a></p>
+<noscript>开启 JavaScript 即可拖动；第 24 小时尚未验证，第 29 小时已验证。</noscript>
+</main>
+<script>
+"use strict";
+// States generated from evidence.py at b46531a and the fixed late-receipt fixture, cutoffs 0–35.
+const states = ["not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "not_verified", "verified", "verified", "verified", "verified", "verified", "verified", "verified", "verified", "verified"];
+const known = {"m": 10, "d": 27, "h": 22};
+const get = id => document.getElementById(id);
+const slider = get("cutoff");
+function show(){
+  const hour = Number(slider.value);
+  const state = states[hour];
+  get("time").textContent = hour;
+  get("earlier").setAttribute("aria-pressed", String(hour === 24));
+  get("later").setAttribute("aria-pressed", String(hour === 29));
+  get("sent").textContent = hour >= known.m ? "已发送" : "尚未看到发送";
+  const v = get("verdict");
+  v.dataset.state = state;
+  v.textContent = state === "verified" ? "证据规则：已验证" : "证据规则：尚未验证";
+  for (const id of ["m","d","h"]) get(id).textContent = hour >= known[id] ? "（报表可见）" : "（报表还看不到）";
+}
+for (const [id,hour] of [["earlier",24],["later",29]]) get(id).addEventListener("click",()=>{slider.value=hour;show()});
+slider.addEventListener("input",show);
+show();
+</script>
+</html>
