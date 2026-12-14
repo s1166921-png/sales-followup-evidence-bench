@@ -4,7 +4,18 @@
 
 A dependency-free offline regression suite for a sales workflow or an AI assistant that proposes CRM updates. All 30 cases are fictional. No credentials, contacts, message text, provider SDKs, outbound automation, or company code are included.
 
-[Browse all 30 cases on Hugging Face](https://huggingface.co/datasets/yzc666/sales-followup-evidence-bench).
+## Try it in 30 seconds
+
+[Open the Hugging Face dataset](https://huggingface.co/datasets/yzc666/sales-followup-evidence-bench) and compare these two `case_id` rows. The fictional events are identical; only the reporting cutoff changes. No install needed to inspect the inputs and expected outputs.
+
+| Case | Report cutoff | Expected state |
+| --- | ---: | --- |
+| `as-of-before-late-receipt` | 24 | `not_verified`: the delivery evidence is not yet recorded |
+| `later-cutoff-admits-evidence` | 29 | `verified`: sent at 10, delivered at 20, evidence ready at 27 |
+
+**中文速看：** 同一条虚构消息在第 20 小时送达，但第 27 小时才有可用的送达证据。第 24 小时的报表不能回填「已验证」，第 29 小时的报表可以。这里验证的是送达及跟进证据，不是客户回复或成交。
+
+If your workflow would label either row differently, [share a fictional input and its expected state in Issues](https://github.com/s1166921-png/sales-followup-evidence-bench/issues). Please do not include customer data.
 
 ## Reproduce
 
