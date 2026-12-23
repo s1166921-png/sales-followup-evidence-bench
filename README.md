@@ -6,7 +6,13 @@ A dependency-free offline regression suite for a sales workflow or an AI assista
 
 ## Try it in 30 seconds
 
-[Open the Hugging Face dataset](https://huggingface.co/datasets/yzc666/sales-followup-evidence-bench) and compare these two `case_id` rows. The fictional events are identical; only the reporting cutoff changes. No install needed to inspect the inputs and expected outputs.
+**[▶ Try the interactive demo · 无需安装，直接试玩](https://huggingface.co/spaces/yzc666/sales-followup-cutoff-demo)**
+
+Switch from hour 24 to hour 29. The same fictional message changes from `not_verified` to `verified` because delivery evidence becomes available at hour 27. This tests what the report can know at its cutoff, not whether a customer replied or converted.
+
+点击「第 24 小时」和「第 29 小时」，看同一笔跟进为何产生两个不同结果。
+
+[Inspect the original Hugging Face dataset](https://huggingface.co/datasets/yzc666/sales-followup-evidence-bench) to compare the two `case_id` rows below without running code.
 
 | Case | Report cutoff | Expected state |
 | --- | ---: | --- |
